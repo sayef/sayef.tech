@@ -70,7 +70,7 @@ This article is published on Medium: [read it there](https://medium.com/@msayef/
 ## Deploy (Cloudflare Pages)
 
 Every push to `main` builds the site and publishes it with `.github/workflows/deploy.yml`
-(Cloudflare Pages project `sayef-tech`). Pull requests only build. The workflow uses the
+(Cloudflare Pages project `sayef`, sayef.pages.dev). Pull requests only build. The workflow uses the
 repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 Personal notes go in `private/`, which git ignores.
