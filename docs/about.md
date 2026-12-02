@@ -25,7 +25,7 @@ hide:
   </div>
 </div>
 
-I have more than ten years of software engineering experience, seven of them focused on natural language processing, machine learning and backend development. I design AI-powered services, improve MLOps workflows and turn research prototypes into production systems. At Cobrainer I build core AI products on AWS, from agentic LLM pipelines to recommendation systems based on graph neural networks. In my own time I write [open-source Rust libraries](../projects/) for search, storage and code intelligence.
+I have more than ten years of software engineering experience, seven of them focused on natural language processing, machine learning and backend development. I design AI-powered services, improve MLOps workflows and turn research prototypes into production systems. At Cobrainer I build core AI products on AWS, from agentic LLM pipelines to recommendation systems based on graph neural networks. In my own time I write [open-source Rust libraries](projects.md) for search, storage and code intelligence.
 
 ## Experience
 

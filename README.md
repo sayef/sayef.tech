@@ -69,13 +69,8 @@ This article is published on Medium: [read it there](https://medium.com/@msayef/
 
 ## Deploy (Cloudflare Pages)
 
-1. Push this folder to a GitHub repository.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repository.
-3. Build command `pip install -r requirements.txt && mkdocs build`, output directory `site`.
-   Python comes from `.python-version`.
-4. Custom domains → add `sayef.tech` and `www.sayef.tech`. If Cloudflare reports a conflict, delete
-   the four old `A` records (185.199.108–111.153) and the `www` CNAME to `sayef.github.io`.
-   Leave the MX, TXT and `pm-bounces` records alone.
-5. sayef.net: in its zone, Rules → Redirect Rules → 301 every request to `https://sayef.tech`,
-   keeping the path.
-6. Turn on Web Analytics in the Pages project.
+Every push to `main` builds the site and publishes it with `.github/workflows/deploy.yml`
+(Cloudflare Pages project `sayef-tech`). Pull requests only build. The workflow uses the
+repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+Personal notes go in `private/`, which git ignores.
