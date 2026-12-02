@@ -1,7 +1,7 @@
 /posts/            /                         301
 /posts/page/*      /                         301
 /page/*            /                         301
-/tags/*            /                         301
+/tags/:tag/        /tags/                    301
 /categories/*      /                         301
 /index.xml         /feed_rss_created.xml     301
 /posts/index.xml   /feed_rss_created.xml     301
