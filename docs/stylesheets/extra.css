@@ -1,0 +1,608 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap");
+
+/* Warm paper and ink with one ink-blue accent; the same token scheme as the project docs. */
+:root {
+  --md-text-font: "Instrument Sans";
+  --md-code-font: "Spline Sans Mono";
+  --sy-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sy-radius: 6px;
+  --sy-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-md-color-scheme="default"] {
+  --sy-ground: #f8f6f1;
+  --sy-ground-step: #efebe3;
+  --sy-ground-raised: #fdfcfa;
+  --sy-ink: #1d1912;
+  --sy-ink-2: #4d463b;
+  --sy-ink-muted: #72695c;
+  --sy-border: #e2dbcf;
+  --sy-accent: #2b4fb3;
+  --sy-accent-press: #1f3b8a;
+  --sy-on-accent: #fdfcfa;
+  --sy-accent-tint: #dde5fa;
+  --sy-green: #8a3f8f;
+  --sy-shadow: 0 1px 2px rgb(29 25 18 / 0.06), 0 10px 28px rgb(29 25 18 / 0.1);
+  color-scheme: light;
+}
+
+[data-md-color-scheme="slate"] {
+  --sy-ground: #14120f;
+  --sy-ground-step: #1d1a16;
+  --sy-ground-raised: #191714;
+  --sy-ink: #f4efe7;
+  --sy-ink-2: #c9c0b2;
+  --sy-ink-muted: #9a907f;
+  --sy-border: #332e27;
+  --sy-accent: #8fa8ff;
+  --sy-accent-press: #b5c6ff;
+  --sy-on-accent: #14120f;
+  --sy-accent-tint: #1c2647;
+  --sy-green: #d9a0dc;
+  --sy-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
+  --md-hue: 35;
+  color-scheme: dark;
+}
+
+[data-md-color-scheme] {
+  --sy-surface: var(--sy-ground-step);
+  --md-default-bg-color: var(--sy-ground);
+  --md-default-bg-color--light: color-mix(in srgb, var(--sy-ground) 70%, transparent);
+  --md-default-fg-color: var(--sy-ink);
+  --md-default-fg-color--light: var(--sy-ink-2);
+  --md-default-fg-color--lighter: var(--sy-ink-muted);
+  --md-default-fg-color--lightest: var(--sy-border);
+  --md-primary-fg-color: var(--sy-ground-raised);
+  --md-primary-fg-color--light: var(--sy-ground-raised);
+  --md-primary-fg-color--dark: var(--sy-ground-raised);
+  --md-primary-bg-color: var(--sy-ink);
+  --md-primary-bg-color--light: var(--sy-ink-2);
+  --md-accent-fg-color: var(--sy-accent-press);
+  --md-accent-fg-color--transparent: var(--sy-accent-tint);
+  --md-accent-bg-color: var(--sy-on-accent);
+  --md-typeset-color: var(--sy-ink);
+  --md-typeset-a-color: var(--sy-accent);
+  --md-typeset-mark-color: var(--sy-accent-tint);
+  --md-code-fg-color: var(--sy-ink);
+  --md-code-bg-color: var(--sy-ground-step);
+  --md-code-hl-color: var(--sy-accent);
+  --md-code-hl-color--light: var(--sy-accent-tint);
+  --md-code-hl-keyword-color: var(--sy-accent);
+  --md-code-hl-string-color: var(--sy-green);
+  --md-code-hl-number-color: var(--sy-accent-press);
+  --md-code-hl-constant-color: var(--sy-accent-press);
+  --md-code-hl-function-color: var(--sy-ink);
+  --md-code-hl-name-color: var(--sy-ink);
+  --md-code-hl-operator-color: var(--sy-ink-2);
+  --md-code-hl-punctuation-color: var(--sy-ink-2);
+  --md-code-hl-comment-color: var(--sy-ink-muted);
+  --md-code-hl-variable-color: var(--sy-ink);
+  --md-admonition-fg-color: var(--sy-ink);
+  --md-admonition-bg-color: var(--sy-ground-step);
+  --md-footer-fg-color: var(--sy-ink);
+  --md-footer-fg-color--light: var(--sy-ink-2);
+  --md-footer-fg-color--lighter: var(--sy-ink-muted);
+  --md-footer-bg-color: var(--sy-ground-step);
+  --md-footer-bg-color--dark: var(--sy-ground-step);
+  --md-shadow-z1: none;
+  --md-shadow-z2: var(--sy-shadow);
+  --md-shadow-z3: var(--sy-shadow);
+}
+
+.md-grid {
+  max-width: 66rem;
+}
+
+body {
+  font-feature-settings: "kern";
+}
+
+::selection {
+  background: var(--sy-accent-tint);
+  color: var(--sy-ink);
+}
+
+html {
+  caret-color: var(--sy-accent);
+  scrollbar-color: var(--sy-ink-muted) var(--sy-ground);
+}
+
+:focus-visible,
+.md-typeset a:focus-visible,
+.md-tabs__link:focus-visible,
+.md-header__button:focus-visible,
+.md-search__input:focus-visible {
+  outline: 2px solid var(--sy-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Header: a raised ground with a hairline, the name in the display face. */
+.md-header,
+.md-header--shadow {
+  background: var(--sy-ground-raised);
+  color: var(--sy-ink);
+  box-shadow: none;
+}
+
+.md-header__title {
+  font-family: var(--sy-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-tabs {
+  background: var(--sy-ground-raised);
+  color: var(--sy-ink);
+  border-bottom: 1px solid var(--sy-border);
+}
+
+.md-tabs__link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 1;
+  color: var(--sy-ink-muted);
+  transition: color 120ms var(--sy-ease);
+}
+
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--sy-ink);
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 var(--sy-accent);
+}
+
+.md-header__button.md-logo {
+  margin-right: 0.2rem;
+}
+
+.md-header__button.md-logo img {
+  height: 1.6rem;
+  width: 1.6rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Search as a quiet pill. */
+.md-search__form {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--sy-surface);
+  box-shadow: none;
+}
+
+.md-search__form:hover {
+  background: var(--sy-surface);
+  border-color: var(--md-default-fg-color--lighter);
+}
+
+.md-search__input {
+  color: var(--md-default-fg-color);
+}
+
+.md-search__input::placeholder,
+.md-search__icon[for="__search"] {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Sidebar: section titles, then links that light up as a pill. */
+.md-nav__title,
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+.md-sidebar--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link {
+  margin-top: 0.1rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-sidebar--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link:hover {
+  color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-sidebar--primary .md-nav__link--active,
+.md-sidebar--primary .md-nav__link--active:hover {
+  color: var(--md-typeset-a-color) !important;
+  background: var(--md-accent-fg-color--transparent) !important;
+  font-weight: 500;
+}
+
+.md-nav--secondary .md-nav__link {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: var(--md-typeset-a-color);
+}
+
+/* Type: the display face for headings, a reading measure for prose. */
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.md-typeset :is(h1, h2, h3) {
+  color: var(--sy-ink);
+  font-family: var(--sy-display);
+  text-wrap: balance;
+}
+
+.md-typeset h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset h2 {
+  margin: 2.4rem 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.md-typeset h3 {
+  margin: 1.8rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.md-typeset :is(h1, h2, h3, h4) {
+  scroll-margin-top: 5.6rem;
+}
+
+.md-typeset h1 + p {
+  color: var(--sy-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.md-typeset > :is(p, ul, ol, dl, blockquote),
+.md-typeset .admonition,
+.md-typeset details {
+  max-width: 70ch;
+}
+
+.md-typeset a {
+  color: var(--sy-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  transition: color 120ms var(--sy-ease), text-decoration-color 120ms var(--sy-ease);
+}
+
+.md-typeset a:hover {
+  color: var(--sy-accent-press);
+  text-decoration-color: currentColor;
+}
+
+.md-typeset .headerlink,
+.md-typeset .md-button,
+.md-typeset .grid.cards a {
+  text-decoration: none;
+}
+
+/* Tables without a grid: a rule under the header and hairlines between rows. */
+.md-typeset table:not([class]) {
+  border: 0;
+  border-radius: 0;
+  font-size: 0.72rem;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: none;
+  border-bottom: 1px solid var(--md-default-fg-color--lighter);
+  font-weight: 600;
+  padding: 0.6rem 1.2rem 0.6rem 0;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  padding: 0.65rem 1.2rem 0.65rem 0;
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: none;
+  box-shadow: none;
+}
+
+/* Code and callouts. */
+.md-typeset code {
+  border-radius: 3px;
+  font-size: 0.82em;
+  font-feature-settings: "calt" 0;
+}
+
+.md-typeset pre > code {
+  border-radius: var(--sy-radius);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1,
+.md-typeset .highlight .cm {
+  font-style: normal;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-width: 1px;
+  border-radius: 0.6rem;
+  box-shadow: none;
+  font-size: 0.75rem;
+}
+
+.md-typeset .tabbed-labels > label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Cards: hairline, the accent only on hover. */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  box-shadow: none;
+  transition: border-color 0.15s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: none;
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  display: none;
+}
+
+.md-typeset .grid.cards .twemoji,
+.md-typeset .grid.cards .lg {
+  color: var(--md-accent-fg-color);
+}
+
+.md-footer-meta {
+  font-size: 0.65rem;
+}
+
+/* Post lists: compact rows, the date above the title, the cover on the right. */
+.sy-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--sy-border);
+}
+
+.sy-row--cover {
+  grid-template-columns: minmax(0, 1fr) 7.5rem;
+}
+
+.sy-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sy-ink-muted);
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sy-row__title {
+  margin: 0.3rem 0 0;
+  font-family: var(--sy-display);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.sy-row__title a {
+  color: var(--sy-ink);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: color 120ms var(--sy-ease), background-size 200ms var(--sy-ease);
+}
+
+.sy-row__title a:hover,
+.sy-row__title a:focus-visible {
+  color: var(--sy-accent);
+  background-size: 100% 1px;
+}
+
+.sy-row__teaser {
+  display: -webkit-box;
+  margin: 0.3rem 0 0;
+  overflow: hidden;
+  color: var(--sy-ink-2);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.sy-row__cover {
+  display: block;
+  margin-top: 0.15rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius);
+  background: var(--sy-ground-step);
+}
+
+.sy-row__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 300ms var(--sy-ease);
+}
+
+.sy-row:hover .sy-row__cover img {
+  transform: scale(1.04);
+}
+
+@media screen and (max-width: 30em) {
+  .sy-row__title {
+    font-size: 0.9rem;
+  }
+
+  .sy-row--cover {
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    gap: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-row__title a,
+  .sy-row__cover img {
+    transition: none;
+  }
+}
+
+.md-typeset img {
+  border-radius: var(--sy-radius);
+}
+
+.md-typeset h2 a:not(.headerlink) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The most-used profiles as icons in the header, in place of the repository widget. */
+.md-header__source {
+  width: auto;
+  max-width: none;
+  margin-left: 0.8rem;
+}
+
+.sy-header-links {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sy-header-links a {
+  display: inline-flex;
+  padding: 0.4rem;
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.sy-header-links a:hover,
+.sy-header-links a:focus-visible {
+  color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color--lightest);
+}
+
+.sy-header-links svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-header-links a {
+    transition: none;
+  }
+}
+
+/* Articles published on Medium carry a small label. */
+.sy-medium {
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: var(--sy-accent-tint);
+  color: var(--sy-accent-press);
+  font-family: var(--md-text-font-family);
+  font-weight: 600;
+}
+
+/* Tags under a post row's teaser: three, then a button that shows the rest. */
+.sy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin: 0.45rem 0 0;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+.sy-tags a {
+  color: var(--sy-ink-muted);
+  transition: color 120ms var(--sy-ease);
+}
+
+.sy-tags a:hover,
+.sy-tags a:focus-visible {
+  color: var(--sy-accent);
+}
+
+.sy-tags__more {
+  display: none;
+}
+
+.sy-tags.is-open .sy-tags__more {
+  display: inline;
+}
+
+.sy-tags.is-open .sy-tags__toggle {
+  display: none;
+}
+
+.sy-tags__toggle {
+  padding: 0 0.3rem;
+  border: 1px solid var(--sy-border);
+  border-radius: 3px;
+  color: var(--sy-ink-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 120ms var(--sy-ease), border-color 120ms var(--sy-ease);
+}
+
+.sy-tags__toggle:hover,
+.sy-tags__toggle:focus-visible {
+  border-color: var(--sy-accent);
+  color: var(--sy-accent);
+}
+
+/* Tag chips on post pages and the tags index. */
+.md-typeset .md-tag {
+  border-radius: 3px;
+  background: var(--sy-ground-step);
+  color: var(--sy-ink-2);
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.md-typeset .md-tag:hover,
+.md-typeset .md-tag:focus-visible {
+  background: var(--sy-accent-tint);
+  color: var(--sy-accent);
+}

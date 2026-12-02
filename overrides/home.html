@@ -1,0 +1,56 @@
+{% extends "blog.html" %}
+
+{% set projects = [
+  ("comindly", "Engineering memory for coding agents, over MCP", "https://comindly.pages.dev"),
+  ("moraine", "Multi-writer database on object storage", "https://morainedb.pages.dev"),
+  ("completype", "Typo-tolerant autocompletion as a library", "https://completype.pages.dev"),
+  ("vigily", "Runs, evaluations and drift in one engine", "https://vigily.pages.dev"),
+  ("kv0", "Ordered key-value store on object storage", "https://kv0.readthedocs.io/en/latest/"),
+] %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+  <div class="md-content__inner sy-layout">
+    <aside class="sy-side">
+      <div class="sy-side__id">
+        <img class="sy-side__photo" src="{{ 'assets/sayef-square.jpg' | url }}" alt="Saiful Islam" width="480" height="480">
+        <div>
+          <h1 class="sy-side__name">Saiful Islam</h1>
+          <p class="sy-side__role">Senior Software Engineer, Data and ML</p>
+          <p class="sy-side__place">Munich, Germany</p>
+        </div>
+      </div>
+      <p class="sy-side__bio">I build data and machine learning systems, and lately storage engines in Rust that run on object storage.</p>
+      <ul class="sy-side__social">
+        {% for social in config.extra.social %}
+        <li><a href="{{ social.link }}" title="{{ social.name }}" aria-label="{{ social.name }}"{% if social.link.startswith('http') %} rel="me noopener"{% endif %}>{% include ".icons/" ~ social.icon ~ ".svg" %}</a></li>
+        {% endfor %}
+      </ul>
+
+      <h2 class="sy-side__heading"><a href="{{ 'projects/' | url }}">Projects</a></h2>
+      <ul class="sy-side__projects">
+        {% for name, line, href in projects %}
+        <li><a href="{{ href }}"><strong>{{ name }}</strong><span>{{ line }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <a class="sy-side__more" href="{{ 'about/' | url }}">About and experience</a>
+    </aside>
+
+    <div class="sy-feed">
+      <h2 class="sy-feed__heading">Writing</h2>
+      {% set ns = namespace(year=none) %}
+      {% for post in posts %}
+        {% set year = post.config.date.created.year %}
+        {% if year != ns.year %}
+          <h3 class="sy-year">{{ year }}</h3>
+          {% set ns.year = year %}
+        {% endif %}
+        {% include "partials/post.html" %}
+      {% endfor %}
+      {% if pagination %}
+        {% include "partials/pagination.html" %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

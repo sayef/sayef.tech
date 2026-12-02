@@ -1,0 +1,5 @@
+<ul class="sy-header-links">
+  {% for social in config.extra.social if social.name in config.extra.header_links %}
+  <li><a href="{{ social.link }}" title="{{ social.name }}" aria-label="{{ social.name }}"{% if social.link.startswith('http') %} rel="me noopener"{% endif %}>{% include ".icons/" ~ social.icon ~ ".svg" %}</a></li>
+  {% endfor %}
+</ul>

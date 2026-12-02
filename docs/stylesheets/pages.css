@@ -1,0 +1,313 @@
+/* Projects: cards with the project's banner, badges and links. */
+.sy-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.md-typeset .sy-project {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  background: var(--sy-surface);
+  transition: border-color 0.15s;
+}
+
+.md-typeset .sy-project:hover {
+  border-color: var(--sy-accent);
+}
+
+.md-typeset .sy-project__banner {
+  display: grid;
+  place-items: center;
+  height: 5.2rem;
+  margin: -1rem -1rem 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px 8px 0 0;
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-decoration: none;
+}
+
+.md-typeset .sy-project__banner img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.3rem;
+}
+
+.md-typeset .sy-project__banner--text code {
+  background: none;
+  color: var(--sy-accent);
+  font-size: 0.72rem;
+}
+
+.md-typeset .sy-project h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.md-typeset .sy-project h2 a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .sy-project h2 a:hover {
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .sy-project p {
+  flex: 1;
+  margin: 0 0 0.8rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.md-typeset .sy-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .sy-badges li {
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.md-typeset .sy-project__links {
+  display: flex;
+  gap: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* About: profile header, timeline, paired tiles, skill chips. */
+.md-typeset .sy-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.8rem;
+  align-items: center;
+  margin: 0.4rem 0 1.8rem;
+}
+
+.md-typeset .sy-profile__photo {
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .sy-profile h1 {
+  margin: 0 0 0.2rem;
+}
+
+.md-typeset .sy-profile__role {
+  margin: 0 0 0.7rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.9rem;
+}
+
+.md-typeset .sy-badges--facts {
+  margin-bottom: 0.2rem;
+}
+
+.md-typeset .sy-profile .sy-actions {
+  margin-top: 0.8rem;
+}
+
+.md-typeset .sy-profile .sy-btn {
+  text-decoration: none;
+}
+
+.md-typeset .sy-timeline {
+  position: relative;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .sy-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.3rem;
+  width: 1px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .sy-timeline > li {
+  position: relative;
+  margin: 0 0 1.4rem;
+  padding-left: 1.8rem;
+}
+
+.md-typeset .sy-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .sy-timeline > li:first-child::before {
+  border-color: var(--sy-accent);
+  background: var(--sy-accent);
+}
+
+.md-typeset .sy-timeline__when {
+  display: block;
+  color: var(--md-default-fg-color--lighter);
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.md-typeset .sy-timeline h3,
+.md-typeset .sy-tile h3 {
+  margin: 0.15rem 0 0.1rem;
+  font-size: 0.85rem;
+}
+
+.md-typeset .sy-tile h3 a {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .sy-timeline__org {
+  margin: 0 0 0.3rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
+
+.md-typeset .sy-timeline p:not(.sy-timeline__org),
+.md-typeset .sy-tile p:not(.sy-timeline__org) {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.md-typeset .sy-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.md-typeset .sy-tile {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  background: var(--sy-surface);
+}
+
+.md-typeset .sy-badges--skills li {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.6rem;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .sy-profile,
+  .md-typeset .sy-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-typeset .sy-profile__photo {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .sy-project {
+    transition: none;
+  }
+}
+
+/* Beat Material's list and link defaults inside page components. */
+.md-typeset ul.sy-badges {
+  display: flex;
+  margin-left: 0;
+}
+
+[dir="ltr"] .md-typeset ul.sy-badges li,
+.md-typeset ul.sy-badges li {
+  margin-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+
+[dir="ltr"] .md-typeset ol.sy-timeline > li,
+.md-typeset ol.sy-timeline > li {
+  margin-left: 0;
+  list-style: none;
+}
+
+.md-typeset a.sy-btn {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset a.sy-btn--solid,
+.md-typeset a.sy-btn--solid:hover,
+.md-typeset a.sy-btn--solid:focus-visible {
+  color: var(--md-default-bg-color);
+}
+
+.md-typeset .sy-timeline ul {
+  margin: 0.3rem 0 0;
+  font-size: 0.72rem;
+}
+
+[dir="ltr"] .md-typeset .sy-timeline ul li {
+  margin-left: 1.1em;
+  margin-bottom: 0.2rem;
+}
+
+.md-typeset .sy-pair--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.md-typeset .sy-skill-label {
+  margin: 0.8rem 0 0.4rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .sy-pair--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep running text at a readable measure on the wide pages. */
+.md-typeset h1 + p,
+.md-typeset .sy-profile + p,
+.md-typeset .sy-timeline p,
+.md-typeset .sy-timeline ul {
+  max-width: 44rem;
+}
+
+.md-typeset .sy-project {
+  transition: border-color 120ms var(--sy-ease), box-shadow 200ms var(--sy-ease);
+}
+
+.md-typeset .sy-project:hover {
+  box-shadow: var(--sy-shadow);
+}

@@ -1,0 +1,266 @@
+/* Home: the profile and projects in a sticky left column, the posts on the right. */
+.sy-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 0.8rem;
+  padding-top: 0;
+}
+
+.sy-layout::before {
+  display: none;
+}
+
+.sy-side {
+  position: sticky;
+  top: 3.8rem;
+  font-size: 0.7rem;
+}
+
+.sy-side__id {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.sy-side__photo {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--sy-ground), 0 0 0 4px var(--sy-accent);
+}
+
+.sy-side__name {
+  margin: 0;
+  color: var(--sy-ink);
+  font-family: var(--sy-display);
+  font-size: 1.6rem;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.sy-side__role {
+  margin: 0.4rem 0 0;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.45;
+}
+
+.sy-side__bio {
+  margin: 0.8rem 0 0;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.6;
+}
+
+.sy-side__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  margin: 0.7rem 0 0 -0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sy-side__social a {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.sy-side__social a:hover,
+.sy-side__social a:focus-visible {
+  color: var(--sy-accent);
+  background: var(--sy-accent-tint);
+}
+
+.sy-side__social svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.sy-side__heading {
+  margin: 1.6rem 0 0.4rem;
+  color: var(--sy-ink-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.sy-side__heading a {
+  color: inherit;
+}
+
+.sy-side__heading a:hover {
+  color: var(--sy-accent);
+}
+
+.sy-side__projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sy-side__projects a {
+  display: grid;
+  gap: 0.05rem;
+  margin: 0 -0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  transition: background-color 0.15s;
+}
+
+.sy-side__projects a:hover,
+.sy-side__projects a:focus-visible {
+  background: var(--sy-surface);
+}
+
+.sy-side__projects strong {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.sy-side__projects a:hover strong {
+  color: var(--sy-accent);
+}
+
+.sy-side__projects span {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.sy-side__more {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--md-typeset-a-color);
+  font-weight: 500;
+}
+
+.sy-side__more::after {
+  content: " →";
+}
+
+.sy-feed__heading {
+  margin: 0;
+  color: var(--sy-ink);
+  font-family: var(--sy-display);
+  font-size: 1.6rem;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.sy-year {
+  margin: 1.4rem 0 0.4rem;
+  color: var(--sy-accent);
+  font-family: var(--md-code-font-family);
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.sy-feed__heading + .sy-year {
+  margin-top: 1rem;
+}
+
+@media screen and (max-width: 59.9375em) {
+  .sy-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    margin-top: 0;
+  }
+
+  .sy-side {
+    position: static;
+  }
+
+  .sy-side__id {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .sy-side__photo {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .sy-side__projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sy-side__projects a {
+    margin: 0;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 1rem;
+  }
+
+  .sy-side__projects span {
+    display: none;
+  }
+}
+
+/* Shared buttons, used on the About page. */
+.sy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.sy-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--sy-border);
+  border-radius: 4px;
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.sy-btn:hover,
+.sy-btn:focus-visible {
+  border-color: var(--sy-accent);
+  color: var(--md-default-fg-color);
+}
+
+.sy-btn--solid {
+  border-color: var(--sy-accent);
+  background: var(--sy-accent);
+  color: var(--sy-on-accent);
+}
+
+.sy-btn--solid:hover,
+.sy-btn--solid:focus-visible {
+  background: var(--sy-accent-press);
+  border-color: var(--sy-accent-press);
+  color: var(--sy-on-accent);
+}
+
+.sy-shot--dark,
+[data-md-color-scheme="slate"] .sy-shot--light {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] .sy-shot--dark {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-btn,
+  .sy-side__social a,
+  .sy-side__projects a {
+    transition: none;
+  }
+}
+
+.sy-side__place {
+  margin: 0.1rem 0 0;
+  color: var(--sy-ink-muted);
+}

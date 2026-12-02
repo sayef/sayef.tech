@@ -1,0 +1,31 @@
+{% set href = post.meta.external or (post.url | url) %}
+<article class="md-post md-post--excerpt sy-row{% if post.meta.cover %} sy-row--cover{% endif %}">
+  <div class="sy-row__text">
+    <div class="sy-row__meta">
+      <time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time>
+      {% if post.meta.external %}
+        <span class="sy-medium">Medium</span>
+      {% elif post.config.readtime %}
+        <span>{{ lang.t("readtime.other") | replace("#", post.config.readtime) if post.config.readtime != 1 else lang.t("readtime.one") }}</span>
+      {% endif %}
+    </div>
+    <h2 class="sy-row__title">
+      <a href="{{ href }}"{% if post.meta.external %} rel="noopener"{% endif %}>{{ post.title }}</a>
+    </h2>
+    {% if post.meta.description %}
+      <p class="sy-row__teaser">{{ post.meta.description }}</p>
+    {% endif %}
+    {% if post.meta.tags %}
+      {% set extra = post.meta.tags | length - 3 %}
+      <p class="sy-tags">
+        {% for tag in post.meta.tags %}<a href="{{ 'tags/' | url }}#tag:{{ tag | lower | replace(' ', '-') }}"{% if loop.index > 3 %} class="sy-tags__more"{% endif %}>#{{ tag }}</a>{% endfor %}
+        {% if extra > 0 %}<button type="button" class="sy-tags__toggle" aria-label="Show all tags" onclick="this.parentElement.classList.add('is-open')">+{{ extra }}</button>{% endif %}
+      </p>
+    {% endif %}
+  </div>
+  {% if post.meta.cover %}
+    <a class="sy-row__cover" href="{{ href }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ post.meta.cover | url }}" alt="" loading="lazy">
+    </a>
+  {% endif %}
+</article>
