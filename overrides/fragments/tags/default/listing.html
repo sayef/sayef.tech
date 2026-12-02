@@ -1,0 +1,16 @@
+{% macro render(listing) %}
+<section class="sy-tagsec" data-tag="{{ listing.tag.name }}" data-count="{{ listing.mappings | length }}">
+  {{ listing.content }}
+  <ul class="sy-taglist">
+    {% for mapping in listing.mappings | sort(attribute="item.config.date.created", reverse=true) %}
+      {% set item = mapping.item %}
+      <li>
+        <a href="{{ item.meta.external or (item.url | url) }}"{% if item.meta.external %} rel="noopener"{% endif %}>{{ item.title }}</a>
+        <span class="sy-taglist__meta">{{ item.config.date.created.year }}{% if item.meta.external %} · Medium ↗{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  {% for child in listing %}{{ render(child) }}{% endfor %}
+</section>
+{% endmacro %}
+{{ render(listing) }}

@@ -1,4 +1,4 @@
-"""Rewrites page tags through `extra.tag_aliases`; an alias mapped to null drops the tag."""
+"""Tag aliases from `extra.tag_aliases` (null drops a tag), and the tag cloud on the tags page."""
 
 from mkdocs.plugins import event_priority
 
@@ -17,3 +17,20 @@ def on_page_markdown(markdown, page, config, **kwargs):
             seen.append(tag)
     page.meta["tags"] = seen
     return markdown
+
+
+def on_post_build(config, **kwargs):
+    """Fills the tag cloud on the tags page with every tag and its post count."""
+    import os
+    import re
+
+    path = os.path.join(config.site_dir, "tags", "index.html")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        html = f.read()
+    tags = re.findall(r'data-tag="([^"]+)" data-count="(\d+)"', html)
+    links = "".join(f'<a href="#tag:{t}">{t}<span>{n}</span></a>' for t, n in tags)
+    html = html.replace("<!-- sy-tag-cloud -->", links, 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)

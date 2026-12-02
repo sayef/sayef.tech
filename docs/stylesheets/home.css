@@ -126,7 +126,7 @@
   color: var(--sy-accent);
 }
 
-.sy-side__projects span {
+.sy-side__projects a > span {
   color: var(--md-default-fg-color--light);
   font-size: 0.62rem;
   line-height: 1.4;
@@ -154,15 +154,46 @@
 }
 
 .sy-year {
-  margin: 1.4rem 0 0.4rem;
-  color: var(--sy-accent);
-  font-family: var(--md-code-font-family);
-  font-size: 0.65rem;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.6rem 0 0.2rem;
+  color: var(--sy-ink);
+  font-family: var(--sy-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sy-year::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--sy-border);
 }
 
 .sy-feed__heading + .sy-year {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
+}
+
+.sy-year + .sy-row {
+  border-top: 0;
+}
+
+/* Each project carries a small mark in its own brand colour. */
+.sy-side__projects strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sy-mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--mark);
+  flex: none;
 }
 
 @media screen and (max-width: 59.9375em) {
@@ -199,7 +230,7 @@
     border-radius: 1rem;
   }
 
-  .sy-side__projects span {
+  .sy-side__projects a > span {
     display: none;
   }
 }

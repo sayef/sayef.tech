@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap");
 
-/* Warm paper and ink with one ink-blue accent; the same token scheme as the project docs. */
+/* Warm paper and ink by day, cool ink by night, one ink-blue accent; the same token scheme as the project docs. */
 :root {
   --md-text-font: "Instrument Sans";
   --md-code-font: "Spline Sans Mono";
@@ -27,20 +27,20 @@
 }
 
 [data-md-color-scheme="slate"] {
-  --sy-ground: #14120f;
-  --sy-ground-step: #1d1a16;
-  --sy-ground-raised: #191714;
-  --sy-ink: #f4efe7;
-  --sy-ink-2: #c9c0b2;
-  --sy-ink-muted: #9a907f;
-  --sy-border: #332e27;
+  --sy-ground: #111215;
+  --sy-ground-step: #1a1c21;
+  --sy-ground-raised: #15161a;
+  --sy-ink: #eef0f4;
+  --sy-ink-2: #c2c7d0;
+  --sy-ink-muted: #8a91a0;
+  --sy-border: #2a2d35;
   --sy-accent: #8fa8ff;
   --sy-accent-press: #b5c6ff;
-  --sy-on-accent: #14120f;
-  --sy-accent-tint: #1c2647;
+  --sy-on-accent: #111215;
+  --sy-accent-tint: #1d2540;
   --sy-green: #d9a0dc;
-  --sy-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
-  --md-hue: 35;
+  --sy-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.45);
+  --md-hue: 225;
   color-scheme: dark;
 }
 
@@ -156,7 +156,11 @@ html {
 }
 
 .md-header__button.md-logo {
-  margin-right: 0.2rem;
+  margin-right: 0;
+}
+
+.md-header__title {
+  margin-left: 0.3rem;
 }
 
 .md-header__button.md-logo img {
@@ -531,15 +535,15 @@ html {
   }
 }
 
-/* Articles published on Medium carry a small label. */
+/* Articles published on Medium carry a quiet label. */
 .sy-medium {
-  padding: 0.05rem 0.4rem;
-  border-radius: 3px;
-  background: var(--sy-accent-tint);
-  color: var(--sy-accent-press);
-  font-family: var(--md-text-font-family);
-  font-weight: 600;
+  color: var(--sy-ink-muted);
 }
+
+.sy-medium::after {
+  content: " ↗";
+}
+
 
 /* Tags under a post row's teaser: three, then a button that shows the rest. */
 .sy-tags {
@@ -605,4 +609,102 @@ html {
 .md-typeset .md-tag:focus-visible {
   background: var(--sy-accent-tint);
   color: var(--sy-accent);
+}
+
+/* Posts start at body size; the larger lead style is for page intros only. */
+.md-content--post .md-typeset h1 + p {
+  color: var(--sy-ink);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Figures in posts: a hairline frame, and a little dimmer at night. */
+.md-content--post .md-typeset p > img,
+.md-content--post .md-typeset figure img {
+  border: 1px solid var(--sy-border);
+}
+
+[data-md-color-scheme="slate"] .md-content--post .md-typeset img {
+  filter: brightness(0.86) contrast(1.06);
+}
+
+/* Tags page: a cloud of every tag with its count, then the posts under each tag. */
+.md-typeset .sy-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.2rem 0 2rem;
+}
+
+.md-typeset .sy-cloud a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--sy-border);
+  border-radius: 4px;
+  color: var(--sy-ink-2);
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  text-decoration: none;
+  transition: color 120ms var(--sy-ease), border-color 120ms var(--sy-ease), background-color 120ms var(--sy-ease);
+}
+
+.md-typeset .sy-cloud a:hover,
+.md-typeset .sy-cloud a:focus-visible {
+  border-color: var(--sy-accent);
+  background: var(--sy-accent-tint);
+  color: var(--sy-accent);
+}
+
+.md-typeset .sy-cloud span {
+  color: var(--sy-ink-muted);
+  font-size: 0.55rem;
+}
+
+.md-typeset .sy-tagsec {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--sy-border);
+}
+
+.md-typeset .sy-tagsec h2 {
+  margin: 0.8rem 0 0.2rem;
+}
+
+.md-typeset ul.sy-taglist {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset ul.sy-taglist li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
+.md-typeset ul.sy-taglist a {
+  color: var(--sy-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.md-typeset ul.sy-taglist a:hover,
+.md-typeset ul.sy-taglist a:focus-visible {
+  color: var(--sy-accent);
+}
+
+.sy-taglist__meta {
+  color: var(--sy-ink-muted);
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .sy-cloud a {
+    transition: none;
+  }
 }

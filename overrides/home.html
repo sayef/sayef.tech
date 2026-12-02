@@ -1,11 +1,11 @@
 {% extends "blog.html" %}
 
 {% set projects = [
-  ("comindly", "Engineering memory for coding agents, over MCP", "https://comindly.pages.dev"),
-  ("moraine", "Multi-writer database on object storage", "https://morainedb.pages.dev"),
-  ("completype", "Typo-tolerant autocompletion as a library", "https://completype.pages.dev"),
-  ("vigily", "Runs, evaluations and drift in one engine", "https://vigily.pages.dev"),
-  ("kv0", "Ordered key-value store on object storage", "https://kv0.readthedocs.io/en/latest/"),
+  ("comindly", "Engineering memory for coding agents, over MCP", "https://comindly.pages.dev", "#4f7bd9"),
+  ("moraine", "Multi-writer database on object storage", "https://morainedb.pages.dev", "#e5a520"),
+  ("completype", "Typo-tolerant autocompletion as a library", "https://completype.pages.dev", "#c8e63c"),
+  ("vigily", "Runs, evaluations and drift in one engine", "https://vigily.pages.dev", "#3f6fbf"),
+  ("kv0", "Ordered key-value store on object storage", "https://kv0.readthedocs.io/en/latest/", "#2a49c8"),
 ] %}
 
 {% block container %}
@@ -29,8 +29,8 @@
 
       <h2 class="sy-side__heading"><a href="{{ 'projects/' | url }}">Projects</a></h2>
       <ul class="sy-side__projects">
-        {% for name, line, href in projects %}
-        <li><a href="{{ href }}"><strong>{{ name }}</strong><span>{{ line }}</span></a></li>
+        {% for name, line, href, color in projects %}
+        <li><a href="{{ href }}"><strong><span class="sy-mark" style="--mark: {{ color }}" aria-hidden="true"></span>{{ name }}</strong><span>{{ line }}</span></a></li>
         {% endfor %}
       </ul>
       <a class="sy-side__more" href="{{ 'about/' | url }}">About and experience</a>
